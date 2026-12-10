@@ -1,4 +1,4 @@
-// IP 健康小组件 · Egern 通用脚本 (generic) v65-muse-test
+// IP 健康小组件 · Egern 通用脚本 (generic) v65-muse2
 // 数据来源:
 //   报告: /api/report/self (当前出口) 或 /api/report/<IP>
 //   AI 检测: 与网页版同款做法 — 直接请求每家 AI 服务的
@@ -190,6 +190,7 @@ export default async function (ctx) {
 
   const AI_SERVICES = [
     { name: 'ChatGPT', short: 'GPT', url: 'https://chatgpt.com/cdn-cgi/trace', provider: 'openai' , icon: 'chatgpt' },
+    { name: 'Muse', short: 'Muse', url: 'meta', provider: 'meta' , icon: 'muse' },
     { name: 'OpenAI API', short: 'OpenAI', url: 'https://api.openai.com/cdn-cgi/trace', provider: 'openai' , icon: 'openai' },
     { name: 'Claude', short: 'Claude', url: 'https://claude.ai/cdn-cgi/trace', provider: 'anthropic' , icon: 'claude' },
     { name: 'Anthropic API', short: 'Anthropic', url: 'https://api.anthropic.com/cdn-cgi/trace', provider: 'anthropic' , icon: 'anthropic' },
@@ -197,7 +198,6 @@ export default async function (ctx) {
     { name: 'Perplexity', short: 'Pplx', url: 'https://www.perplexity.ai/cdn-cgi/trace', provider: 'perplexity' , icon: 'perplexity' },
     { name: 'Poe', short: 'Poe', url: 'https://poe.com/cdn-cgi/trace', provider: 'poe' , icon: 'poe' },
     { name: 'Gemini', short: 'Gemini', url: 'ipinfo', provider: 'google' , icon: 'gemini' },
-    { name: 'Muse', short: 'Muse', url: 'meta', provider: 'meta' , icon: 'muse' },
   ];
   const AI_BLOCKED = {
     openai: ['CN', 'HK', 'MO', 'RU', 'BY', 'IR', 'KP', 'SY', 'CU'],
@@ -537,7 +537,7 @@ export default async function (ctx) {
   const bigKids = [
     row([
       txt(flag(cc) + ' ' + place, 14, 'semibold', undefined, { flex: 1, maxLines: 1, minScale: 0.8 }),
-      txt('更新 ' + fmtUpdate(fetchedAt) + (fromCache ? ' · 缓存' : '') + ' · v65-muse', 10, 'regular', '#888888'),
+      txt('更新 ' + fmtUpdate(fetchedAt) + (fromCache ? ' · 缓存' : '') + ' · v65-muse2', 10, 'regular', '#888888'),
     ], 4),
     {
       type: 'stack', direction: 'row', alignItems: 'start', gap: 12,
@@ -564,7 +564,7 @@ export default async function (ctx) {
       children: [
         Object.assign(col([
           Object.assign(row([txt('AI 检测', 14, 'semibold', undefined, { maxLines: 1, minScale: 0.8 }), spacer(), txt(aiOk + '/' + AI_SERVICES.length + ' 可用', 10, 'regular', GRAY, { maxLines: 1, minScale: 0.8 })]), { height: 18 }),
-          col(tableRows(ai.map((x) => (x.name === 'Anthropic API' ? { ...x, name: 'Anthropic' } : x.name === 'OpenAI API' ? { ...x, name: 'OpenAI' } : x)), aiColor, 11, false), 10),
+          col(tableRows(ai.map((x) => (x.name === 'Anthropic API' ? { ...x, name: 'Anthropic' } : x.name === 'OpenAI API' ? { ...x, name: 'OpenAI' } : x)), aiColor, 11, false), 5),
         ], 8), { flex: 1, backgroundColor: CARD_BG, borderRadius: 12, padding: [6, 8] }),
         Object.assign(col([
           Object.assign(row([txt('流媒体', 14, 'semibold', undefined, { maxLines: 1, minScale: 0.8 }), spacer(), txt(streamOk + '/' + STREAM_SERVICES.length + ' 可看', 10, 'regular', GRAY, { maxLines: 1, minScale: 0.8 })]), { height: 18 }),
