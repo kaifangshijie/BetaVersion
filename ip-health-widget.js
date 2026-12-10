@@ -1,4 +1,4 @@
-// IP 健康小组件 · Egern 通用脚本 (generic) v65-muse14
+// IP 健康小组件 · Egern 通用脚本 (generic) v66
 // 数据来源:
 //   报告: /api/report/self (当前出口) 或 /api/report/<IP>
 //   AI 检测: 与网页版同款做法 — 直接请求每家 AI 服务的
@@ -226,7 +226,7 @@ export default async function (ctx) {
   async function checkAI() {
     const jobs = AI_SERVICES.map(async (s) => {
       if (s.url === 'meta') {
-        // Muse 测试版: 直接请求 meta.ai 首页看通不通 (云机房打不开 meta.ai, 手机实测为准)。
+        // Muse: 直接请求 meta.ai 首页看通不通 (云机房打不开 meta.ai, 手机实测为准)。
         // 200 且正文有 Meta AI 字样判绿; 403/429 判红; 读不到正文掉回黄, 不猜绿。
         try {
           const r = await ctx.http.get('https://www.meta.ai/', { timeout: 6000, followRedirect: false, headers: { 'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' }, ...(policy ? { policy } : {}) });
@@ -537,7 +537,7 @@ export default async function (ctx) {
   const bigKids = [
     row([
       txt(flag(cc) + ' ' + place, 14, 'semibold', undefined, { flex: 1, maxLines: 1, minScale: 0.8 }),
-      txt('更新 ' + fmtUpdate(fetchedAt) + (fromCache ? ' · 缓存' : '') + ' · v65-muse14', 10, 'regular', '#888888'),
+      txt('更新 ' + fmtUpdate(fetchedAt) + (fromCache ? ' · 缓存' : '') + ' · v66', 10, 'regular', '#888888'),
     ], 4),
     {
       type: 'stack', direction: 'row', alignItems: 'start', gap: 12,
@@ -557,7 +557,7 @@ export default async function (ctx) {
     },
     // 两个罩子卡片: AI 一张 (标题 + 8 行), 流媒体两列拼一张 (标题 + 左右各 6 行); 卡片底色比 widget 底略深/浅一档, 圆角 12, 内边距 [6, 8]
     // 标题和数据行分开两层: 外层行距 8(标题到第一行的距离, 两张卡片一样, 所以三栏第一行上下对齐);
-    // 内层数据行距 AI 7、流媒体 20——把左边 AI 拉下来对齐右边 (AI 9 行 gap 7 与流媒体 6 行 gap 20 同高), 不压缩右边
+    // 内层数据行距 AI 7、流媒体 20.2——把左边 AI 拉下来对齐右边 (AI 9 行 gap 7 与流媒体 6 行 gap 20.2 同高), 不压缩右边
     // v40: 罩子加了内边距后整块变高, 底行被截掉, 所以 padding [10,8]->[6,8]、外层 12->8、AI 11->10、流媒体 22->20, 共收紧约 29pt 让它装进大组件
     {
       type: 'stack', direction: 'row', alignItems: 'start', gap: 10,
