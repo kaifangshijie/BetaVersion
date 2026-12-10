@@ -1,4 +1,4 @@
-// IP 健康小组件 · Egern 通用脚本 (generic) v65-muse8
+// IP 健康小组件 · Egern 通用脚本 (generic) v65-muse10
 // 数据来源:
 //   报告: /api/report/self (当前出口) 或 /api/report/<IP>
 //   AI 检测: 与网页版同款做法 — 直接请求每家 AI 服务的
@@ -145,7 +145,7 @@ export default async function (ctx) {
       type: 'stack', direction: 'row', alignItems: 'center', gap: 0,
       children: [
         { type: 'spacer', flex: left },
-        txt('▼', 9, 'bold', scoreColor(score)),
+        txt('▼', 12, 'bold', scoreColor(score)),
         { type: 'spacer', flex: right },
       ],
     };
@@ -537,7 +537,7 @@ export default async function (ctx) {
   const bigKids = [
     row([
       txt(flag(cc) + ' ' + place, 14, 'semibold', undefined, { flex: 1, maxLines: 1, minScale: 0.8 }),
-      txt('更新 ' + fmtUpdate(fetchedAt) + (fromCache ? ' · 缓存' : '') + ' · v65-muse8', 10, 'regular', '#888888'),
+      txt('更新 ' + fmtUpdate(fetchedAt) + (fromCache ? ' · 缓存' : '') + ' · v65-muse10', 10, 'regular', '#888888'),
     ], 4),
     {
       type: 'stack', direction: 'row', alignItems: 'start', gap: 12,
@@ -567,7 +567,7 @@ export default async function (ctx) {
           col(tableRows(ai.map((x) => (x.name === 'Anthropic API' ? { ...x, name: 'Anthropic' } : x.name === 'OpenAI API' ? { ...x, name: 'OpenAI' } : x)), aiColor, 11, false), 7),
         ], 8), { flex: 1, backgroundColor: CARD_BG, borderRadius: 12, padding: [6, 8] }),
         Object.assign(col([
-          Object.assign(row([txt('流媒体', 11, 'semibold', undefined, { maxLines: 1, minScale: 0.8 }), spacer(), txt(streamOk + '/' + STREAM_SERVICES.length + ' 可看', 10, 'regular', GRAY, { maxLines: 1, minScale: 0.8 })]), { height: 18 }),
+          Object.assign(row([txt('流媒体', 11.5, 'semibold', undefined, { maxLines: 1, minScale: 0.8 }), spacer(), txt(streamOk + '/' + STREAM_SERVICES.length + ' 可看', 10, 'regular', GRAY, { maxLines: 1, minScale: 0.8 })]), { height: 18 }),
           {
             type: 'stack', direction: 'row', alignItems: 'start', gap: 10,
             children: [
