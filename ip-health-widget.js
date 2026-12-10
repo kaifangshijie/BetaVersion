@@ -1,4 +1,4 @@
-// IP 健康小组件 · Egern 通用脚本 (generic) v65-muse12
+// IP 健康小组件 · Egern 通用脚本 (generic) v65-muse14
 // 数据来源:
 //   报告: /api/report/self (当前出口) 或 /api/report/<IP>
 //   AI 检测: 与网页版同款做法 — 直接请求每家 AI 服务的
@@ -145,7 +145,7 @@ export default async function (ctx) {
       type: 'stack', direction: 'row', alignItems: 'center', gap: 0,
       children: [
         { type: 'spacer', flex: left },
-        txt('▼', 14, 'bold', scoreColor(score)),
+        txt('▼', 13, 'bold', scoreColor(score)),
         { type: 'spacer', flex: right },
       ],
     };
@@ -537,7 +537,7 @@ export default async function (ctx) {
   const bigKids = [
     row([
       txt(flag(cc) + ' ' + place, 14, 'semibold', undefined, { flex: 1, maxLines: 1, minScale: 0.8 }),
-      txt('更新 ' + fmtUpdate(fetchedAt) + (fromCache ? ' · 缓存' : '') + ' · v65-muse12', 10, 'regular', '#888888'),
+      txt('更新 ' + fmtUpdate(fetchedAt) + (fromCache ? ' · 缓存' : '') + ' · v65-muse14', 10, 'regular', '#888888'),
     ], 4),
     {
       type: 'stack', direction: 'row', alignItems: 'start', gap: 12,
@@ -571,8 +571,8 @@ export default async function (ctx) {
           {
             type: 'stack', direction: 'row', alignItems: 'start', gap: 10,
             children: [
-              Object.assign(col(tableRows(stream.slice(0, 6), streamColor, 11, true), 20.1), { flex: 1 }),
-              Object.assign(col(tableRows(stream.slice(6), streamColor, 11, true), 20.1), { flex: 1 }),
+              Object.assign(col(tableRows(stream.slice(0, 6), streamColor, 11, true), 20.2), { flex: 1 }),
+              Object.assign(col(tableRows(stream.slice(6), streamColor, 11, true), 20.2), { flex: 1 }),
             ],
           },
         ], 8), { flex: 2, backgroundColor: CARD_BG, borderRadius: 12, padding: [6, 8] }),
