@@ -1,4 +1,4 @@
-// IP 健康小组件 · Egern 通用脚本 (generic) v65-muse6
+// IP 健康小组件 · Egern 通用脚本 (generic) v65-muse7
 // 数据来源:
 //   报告: /api/report/self (当前出口) 或 /api/report/<IP>
 //   AI 检测: 与网页版同款做法 — 直接请求每家 AI 服务的
@@ -537,7 +537,7 @@ export default async function (ctx) {
   const bigKids = [
     row([
       txt(flag(cc) + ' ' + place, 14, 'semibold', undefined, { flex: 1, maxLines: 1, minScale: 0.8 }),
-      txt('更新 ' + fmtUpdate(fetchedAt) + (fromCache ? ' · 缓存' : '') + ' · v65-muse6', 10, 'regular', '#888888'),
+      txt('更新 ' + fmtUpdate(fetchedAt) + (fromCache ? ' · 缓存' : '') + ' · v65-muse7', 10, 'regular', '#888888'),
     ], 4),
     {
       type: 'stack', direction: 'row', alignItems: 'start', gap: 12,
@@ -557,22 +557,22 @@ export default async function (ctx) {
     },
     // 两个罩子卡片: AI 一张 (标题 + 8 行), 流媒体两列拼一张 (标题 + 左右各 6 行); 卡片底色比 widget 底略深/浅一档, 圆角 12, 内边距 [6, 8]
     // 标题和数据行分开两层: 外层行距 8(标题到第一行的距离, 两张卡片一样, 所以三栏第一行上下对齐);
-    // 内层数据行距 AI 5、流媒体 17——AI 9 行、流媒体每列 6 行, 两边底对齐 (AI 9 行 gap 5 与流媒体 6 行 gap 17 同高)
+    // 内层数据行距 AI 7、流媒体 20——把左边 AI 拉下来对齐右边 (AI 9 行 gap 7 与流媒体 6 行 gap 20 同高), 不压缩右边
     // v40: 罩子加了内边距后整块变高, 底行被截掉, 所以 padding [10,8]->[6,8]、外层 12->8、AI 11->10、流媒体 22->20, 共收紧约 29pt 让它装进大组件
     {
       type: 'stack', direction: 'row', alignItems: 'start', gap: 10,
       children: [
         Object.assign(col([
           Object.assign(row([txt('AI 检测', 13, 'semibold', undefined, { maxLines: 1, minScale: 0.8 }), spacer(), txt(aiOk + '/' + AI_SERVICES.length + ' 可用', 10, 'regular', GRAY, { maxLines: 1, minScale: 0.8 })]), { height: 18 }),
-          col(tableRows(ai.map((x) => (x.name === 'Anthropic API' ? { ...x, name: 'Anthropic' } : x.name === 'OpenAI API' ? { ...x, name: 'OpenAI' } : x)), aiColor, 11, false), 5),
+          col(tableRows(ai.map((x) => (x.name === 'Anthropic API' ? { ...x, name: 'Anthropic' } : x.name === 'OpenAI API' ? { ...x, name: 'OpenAI' } : x)), aiColor, 11, false), 7),
         ], 8), { flex: 1, backgroundColor: CARD_BG, borderRadius: 12, padding: [6, 8] }),
         Object.assign(col([
-          Object.assign(row([txt('流媒体', 13, 'semibold', undefined, { maxLines: 1, minScale: 0.8 }), spacer(), txt(streamOk + '/' + STREAM_SERVICES.length + ' 可看', 10, 'regular', GRAY, { maxLines: 1, minScale: 0.8 })]), { height: 18 }),
+          Object.assign(row([txt('流媒体', 12, 'semibold', undefined, { maxLines: 1, minScale: 0.8 }), spacer(), txt(streamOk + '/' + STREAM_SERVICES.length + ' 可看', 10, 'regular', GRAY, { maxLines: 1, minScale: 0.8 })]), { height: 18 }),
           {
             type: 'stack', direction: 'row', alignItems: 'start', gap: 10,
             children: [
-              Object.assign(col(tableRows(stream.slice(0, 6), streamColor, 11, true), 17), { flex: 1 }),
-              Object.assign(col(tableRows(stream.slice(6), streamColor, 11, true), 17), { flex: 1 }),
+              Object.assign(col(tableRows(stream.slice(0, 6), streamColor, 11, true), 20), { flex: 1 }),
+              Object.assign(col(tableRows(stream.slice(6), streamColor, 11, true), 20), { flex: 1 }),
             ],
           },
         ], 8), { flex: 2, backgroundColor: CARD_BG, borderRadius: 12, padding: [6, 8] }),
